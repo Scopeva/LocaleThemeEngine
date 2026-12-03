@@ -37,7 +37,6 @@ Locale Theme Engine is a lightweight, CMS-independent, CSS-framework-independent
 - Typography mapping
 - Direction resolution
 - Default theme fallback
-- Configuration merging
 - Configuration validation
 - Immutable theme context generation
 - Astro integration
@@ -365,7 +364,7 @@ Use Container Queries for reusable components where appropriate.
 
 ## 10. Configuration and Merge Rules
 
-If configuration merging is implemented:
+v1.0 does not provide a configuration-merging API. Overrides are expressed directly in the project config; Core only validates and normalizes it. If merging is added later:
 
 - Objects recursively merge
 - Primitive values override

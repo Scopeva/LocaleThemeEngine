@@ -58,16 +58,7 @@ export default {
 
 ## 4. 配置合并规则
 
-合并规则（`mergeConfig`，内部使用）：
-
-- 对象递归合并
-- 原始值覆盖
-- 数组整体替换
-- `undefined` 表示不覆盖
-- `null` 是显式覆盖值（直接替换，不做特殊处理）
-- 非法键必须拒绝或告警
-
-禁止对嵌套 Theme 配置使用浅层对象赋值；禁止静默丢弃非法配置。
+**v1.0 不提供配置合并 API。** 项目配置在 `createLocaleTheme(config)` 时一次性给出，Core 只做校验与规范化；按需覆盖通过 `themeOverrides` / `typographyOverrides` / `directionOverrides` / `locales` 表达，不需要合并函数。若未来加入合并语义，规则须为：对象递归合并、原始值覆盖、数组整体替换、`undefined` 不覆盖、`null` 为显式覆盖，且禁止静默丢弃非法配置。
 
 ## 5. 未知语言
 

@@ -1,9 +1,26 @@
 {
   "name": "@scopeva/locale-theme",
-  "version": "1.0.0",
+  "version": "1.0.0-rc.1",
   "description": "Lightweight, CMS-independent, CSS-framework-independent locale theme context resolver",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "author": "Scopeva",
+  "homepage": "https://github.com/Scopeva/LocaleThemeEngine#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Scopeva/LocaleThemeEngine.git",
+    "directory": "packages/locale-theme"
+  },
+  "bugs": "https://github.com/Scopeva/LocaleThemeEngine/issues",
+  "keywords": [
+    "astro",
+    "i18n",
+    "locale",
+    "theme",
+    "rtl",
+    "tailwind",
+    "bcp47"
+  ],
   "engines": {
     "node": ">=20"
   },
@@ -21,12 +38,15 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "pnpm clean && tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "prepack": "pnpm build"
   },
   "devDependencies": {
     "typescript": "^5.9.0"

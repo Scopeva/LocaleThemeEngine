@@ -77,7 +77,7 @@ locale-theme-engine/
 - [x] Phase 2 — Astro SSR 接入（HTML 属性经真机 SSR 请求验证）
 - [ ] Phase 3 — 真实项目验证（JossBridge，需外部项目）
 - [x] Phase 4 — 三个跨项目示例（原生 CSS / Tailwind v3 / v4 均构建通过）
-- [ ] Phase 5 — npm v1.0 发布（需显式授权）
+- [ ] Phase 5 — 发布 `1.0.0-rc.1`（打包已就绪；需 npm 登录与发布授权）
 
 ## 开发
 
