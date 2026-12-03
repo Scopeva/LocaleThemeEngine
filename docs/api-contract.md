@@ -5,9 +5,11 @@
 ## 1. 入口
 
 ```ts
-import { createLocaleTheme } from "@scopeva/locale-theme";
+import { createLocaleTheme, normalizeLocale } from "@scopeva/locale-theme";
 import { getThemeContext } from "@scopeva/locale-theme/astro";
 ```
+
+`normalizeLocale(locale, aliases?)` is public and idempotent: it canonicalizes casing and `_`/space separators, preserves script and region, follows alias chains, and throws `RangeError` on invalid BCP 47 input.
 
 ## 2. 输入：LocaleInput
 
@@ -21,6 +23,8 @@ export interface LocaleInput {
 ```
 
 可选的 Locale 列表仅用于批量校验，不是运行时解析的必要条件。
+
+`fallbackLocale` 仅提供额外的映射来源；输出 `locale` 始终是原始输入的规范化结果，不会被替换。
 
 ## 3. 配置：LocaleThemeConfig
 
@@ -81,7 +85,15 @@ const engine = createLocaleTheme(config);
 const theme = engine.resolveTheme({ locale: "ar", page: "product-detail" });
 ```
 
-`resolveTheme` 必须是纯函数式：仅依赖配置与入参，返回不可变结果，不读写模块级可变状态。
+`resolveTheme` 必须是纯函数式：仅依赖配置与入参，返回冻结的不可变结果，不读写模块级可变状态。未配置 `page` 时输出中不含 `page` 字段。
+
+Astro 适配层只提供一个轻量访问器，Middleware 负责写入，Layout 负责读取：
+
+```ts
+getThemeContext(locals: { theme?: unknown; [key: string]: unknown }): ThemeContext
+```
+
+`theme` 缺失或结构不合法时抛出带修复提示的错误。该适配层不导入 `astro`，也不访问 CMS。
 
 ## 6. 解析优先级
 
@@ -114,3 +126,11 @@ const theme = engine.resolveTheme({ locale: "ar", page: "product-detail" });
 - Page：小写 kebab-case
 
 内部标识不得使用 CMS 的可变显示名。
+
+## 9. 实现约定
+
+- `localeGroups` 的键是项目自定义组名（`cjk`、`arabic`），不是 Locale，不会被当作 BCP 47 校验；组成员会规范化。
+- `themeOverrides` / `typographyOverrides` / `directionOverrides` / `aliases` 的键可以是 Locale 或组名。
+- 中文区域脚本提示：`zh-TW|HK|MO → zh-Hant`，`zh-CN|SG → zh-Hans`，使 `zh-TW` 可以命中 `zh-Hant` 的显式映射。
+- Typography 回退顺序：显式映射 → `theme-{name}` 推导出的 `type-{name}`（仅当 theme 不是默认主题）→ `defaultTypography`。
+- 未知语言使用默认 Theme / Typography / 方向，保留原 Locale；非生产环境输出一条 `console.warn`。

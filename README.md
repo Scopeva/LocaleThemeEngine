@@ -73,8 +73,16 @@ locale-theme-engine/
 - [x] 完整实施方案
 - [x] Agent Skill
 - [x] 文档与仓库骨架
-- [ ] Phase 1 — Core 实现
-- [ ] Phase 2 — Astro 接入
-- [ ] Phase 3 — 真实项目验证（JossBridge）
-- [ ] Phase 4 — 跨项目示例
-- [ ] Phase 5 — npm v1.0 发布
+- [x] Phase 1 — Core（22 项测试、类型检查、ESM + `.d.ts` 构建通过）
+- [x] Phase 2 — Astro SSR 接入（HTML 属性经真机 SSR 请求验证）
+- [ ] Phase 3 — 真实项目验证（JossBridge，需外部项目）
+- [x] Phase 4 — 三个跨项目示例（原生 CSS / Tailwind v3 / v4 均构建通过）
+- [ ] Phase 5 — npm v1.0 发布（需显式授权）
+
+## 开发
+
+```bash
+pnpm install
+pnpm --filter @scopeva/locale-theme test
+pnpm --filter @scopeva/locale-theme build
+```

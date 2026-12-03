@@ -1,0 +1,16 @@
+{
+  "name": "@scopeva/example-astro-basic",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.15",
+    "@scopeva/locale-theme": "workspace:*",
+    "astro": "^7.4.14"
+  }
+}

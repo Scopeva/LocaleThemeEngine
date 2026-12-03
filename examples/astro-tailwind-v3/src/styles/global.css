@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --site-font: Arial, sans-serif;
+  --site-title: 32px;
+}
+
+[data-theme="theme-arabic"] {
+  --site-font: "Amiri", serif;
+  --site-title: 30px;
+}
+
+[data-theme="theme-cjk"] {
+  --site-font: "Noto Sans CJK", sans-serif;
+}

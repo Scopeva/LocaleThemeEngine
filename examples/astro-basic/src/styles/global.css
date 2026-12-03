@@ -1,0 +1,29 @@
+:root {
+  --site-font: Arial, sans-serif;
+  --site-title: 32px;
+}
+
+[data-theme="theme-arabic"] {
+  --site-font: "Amiri", serif;
+  --site-title: 30px;
+}
+
+[data-theme="theme-cjk"] {
+  --site-font: "Noto Sans CJK", sans-serif;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --site-title: 24px;
+  }
+}
+
+h1 {
+  font-family: var(--site-font);
+  font-size: var(--site-title);
+  margin-inline-start: 1rem;
+}
+
+.hint {
+  text-align: start;
+}

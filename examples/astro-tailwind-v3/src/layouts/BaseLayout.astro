@@ -1,0 +1,25 @@
+---
+import { getThemeContext } from "@scopeva/locale-theme/astro";
+import "../styles/global.css";
+
+const theme = getThemeContext(Astro.locals);
+---
+
+<!doctype html>
+<html
+  lang={theme.locale}
+  dir={theme.direction}
+  data-locale={theme.locale}
+  data-theme={theme.theme}
+  data-typography={theme.typography}
+  data-page-theme={theme.page}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Locale Theme Engine — Tailwind v3</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

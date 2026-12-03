@@ -1,25 +1,40 @@
 # @scopeva/locale-theme
 
-> 尚未实现。本目录是 v1.0 单一 npm 包的预留位置。
+Lightweight, CMS-independent, CSS-framework-independent locale theme context resolver.
 
-计划结构（见[架构](../../docs/architecture.md)与 [API 契约](../../docs/api-contract.md)）：
+## Usage
 
-```text
-src/
-├── core/       # 纯 TypeScript，零依赖
-│   ├── types.ts
-│   ├── normalize.ts
-│   ├── locale-matcher.ts
-│   ├── resolver.ts
-│   ├── merge.ts
-│   └── validator.ts
-├── astro/      # 轻量辅助，不强制 Astro Integration
-│   ├── context.ts
-│   └── index.ts
-└── index.ts
-tests/
-package.json
-tsconfig.json
+```ts
+import { createLocaleTheme } from "@scopeva/locale-theme";
+
+const engine = createLocaleTheme({
+  defaultLocale: "en",
+  defaultTheme: "theme-default",
+  defaultTypography: "type-default",
+  defaultDirection: "ltr",
+  localeGroups: { arabic: ["ar", "fa", "ur"], cjk: ["zh", "ja", "ko"] },
+  directionOverrides: { ar: "rtl", fa: "rtl", ur: "rtl" },
+  themeOverrides: { ar: "theme-arabic" },
+  typographyOverrides: { ar: "type-arabic" },
+});
+
+const theme = engine.resolveTheme({ locale: "ar", page: "product-detail" });
+// { locale: "ar", direction: "rtl", theme: "theme-arabic", typography: "type-arabic", page: "product-detail" }
 ```
 
-实现顺序：Phase 1 Core → Phase 2 Astro 接入。开始前请阅读 [`SKILL.md`](../../skills/locale-theme-engine/SKILL.md)。
+Astro (middleware sets `context.locals.theme`; Layout reads it):
+
+```ts
+import { getThemeContext } from "@scopeva/locale-theme/astro";
+const theme = getThemeContext(Astro.locals);
+```
+
+Full contract: [docs/api-contract.md](../../docs/api-contract.md). Architecture rules: [SKILL.md](../../skills/locale-theme-engine/SKILL.md).
+
+## Scripts
+
+- `pnpm build` — ESM + type declarations into `dist/`
+- `pnpm typecheck` — strict TypeScript check
+- `pnpm test` — 22 Node built-in tests (no test-framework dependency)
+
+Zero runtime dependencies.
