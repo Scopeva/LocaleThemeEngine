@@ -1,6 +1,6 @@
 # Locale Theme Engine
 
-> **v1.0 规划阶段**：本仓库当前只包含文档与 Agent Skill，npm 包源码尚未实现。
+> **v1.0 rc**：Core 与 Astro 接入已实现，npm 包为 `@scopeva/locale-theme`。
 
 Locale Theme Engine 是一个独立、轻量、与 CMS 和 CSS 框架无关的**多语言主题上下文解析引擎**。它把 Astro 项目传入的当前 Locale 和项目级主题配置，解析为稳定、不可变的主题上下文（Theme Context），供网站**已有的** CSS / Tailwind 系统消费。
 
@@ -16,7 +16,7 @@ Locale Theme Engine 是一个独立、轻量、与 CMS 和 CSS 框架无关的**
 
 ```text
 locale-theme-engine/
-├── packages/                       # npm 包源码（待实现）
+├── packages/                       # @scopeva/locale-theme 源码
 │   └── locale-theme/
 ├── skills/
 │   └── locale-theme-engine/
@@ -31,11 +31,10 @@ locale-theme-engine/
 │   ├── rtl-support.md
 │   ├── migration.md
 │   └── testing.md
-├── examples/                       # 接入示例（待实现）
-│   ├── astro-basic/
+├── examples/                       # 接入示例（已实现）
+│   ├── astro-basic/                # 含动态新语言验证
 │   ├── astro-tailwind-v3/
-│   ├── astro-tailwind-v4/
-│   └── astro-dynamic-locale/
+│   └── astro-tailwind-v4/
 ├── package.json
 ├── pnpm-workspace.yaml
 └── README.md
@@ -73,7 +72,7 @@ locale-theme-engine/
 - [x] 完整实施方案
 - [x] Agent Skill
 - [x] 文档与仓库骨架
-- [x] Phase 1 — Core（22 项测试、类型检查、ESM + `.d.ts` 构建通过）
+- [x] Phase 1 — Core（21 项测试、类型检查、ESM + `.d.ts` 构建通过）
 - [x] Phase 2 — Astro SSR 接入（HTML 属性经真机 SSR 请求验证）
 - [ ] Phase 3 — 真实项目验证（JossBridge，需外部项目）
 - [x] Phase 4 — 三个跨项目示例（原生 CSS / Tailwind v3 / v4 均构建通过）

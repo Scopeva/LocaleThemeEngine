@@ -5,7 +5,7 @@
 
 // language, optional script, optional region, optional variants, optional extensions
 const LOCALE_RE =
-  /^[a-z]{2,3}(?:-[a-z]{4})?(?:-[a-z]{2}|-[0-9]{3})?(?:-(?:[a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*(?:-[a-wy-z](?:-[a-z0-9]{2,8})+)*$/;
+  /^[a-z]{2,3}(?:-[a-z]{4})?(?:-[a-z]{2}|-[0-9]{3})?(?:-(?:[a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*(?:-[a-z](?:-[a-z0-9]{2,8})+)*$/;
 
 function canonicalize(raw: string): string {
   if (typeof raw !== "string") {

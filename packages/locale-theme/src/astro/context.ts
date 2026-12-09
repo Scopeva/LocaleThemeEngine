@@ -17,11 +17,12 @@ function isThemeContext(value: unknown): value is ThemeContext {
 }
 
 export function getThemeContext(locals: ThemeLocals): ThemeContext {
-  if (!isThemeContext(locals?.theme)) {
+  const theme = locals?.theme;
+  if (!isThemeContext(theme)) {
     throw new Error(
       "[locale-theme] Missing or invalid theme context on Astro.locals. "
       + "Set it in middleware: context.locals.theme = engine.resolveTheme({ locale: context.locals.lang })."
     );
   }
-  return Object.freeze({ ...locals.theme }) as ThemeContext;
+  return Object.freeze({ ...theme }) as ThemeContext;
 }

@@ -3,6 +3,8 @@
 import { normalizeLocale } from "./normalize.ts";
 import type { LocaleThemeConfig, LocaleThemeDefinition, TextDirection } from "./types.ts";
 
+declare const console: { warn: (message: string) => void } | undefined;
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
   const proto = Object.getPrototypeOf(value);
@@ -22,12 +24,15 @@ export interface NormalizedConfig {
   aliases: Record<string, string>;
 }
 
-function requireString(config: Record<string, unknown>, key: string): string {
-  const value = config[key];
+function requireValueString(value: unknown, where: string): string {
   if (typeof value !== "string" || value.trim() === "") {
-    throw new TypeError(`LocaleThemeConfig.${key} must be a non-empty string`);
+    throw new TypeError(`${where} must be a non-empty string`);
   }
   return value;
+}
+
+function requireString(config: Record<string, unknown>, key: string): string {
+  return requireValueString(config[key], `LocaleThemeConfig.${key}`);
 }
 
 function requireDirection(value: unknown, where: string): TextDirection {
@@ -47,40 +52,37 @@ function freeze<T>(value: T): T {
   return value;
 }
 
+function isDev(): boolean {
+  const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process;
+  return proc?.env?.NODE_ENV !== "production";
+}
+
 /** Override keys may be locales or project-defined group identifiers. */
-function lookupKey(key: string): string {
+function lookupKey(key: string, knownGroups: Set<string>): string {
+  const trimmed = key.trim();
+  if (knownGroups.has(trimmed)) return trimmed;
   try {
     return normalizeLocale(key);
   } catch {
-    return key.trim();
+    if (isDev()) {
+      console?.warn(`[locale-theme] Config key ${JSON.stringify(key)} is not a valid locale; treated as a literal key.`);
+    }
+    return trimmed;
   }
 }
 
-function normalizeStringMap(
-  raw: Record<string, string> | undefined,
-  name: string
-): Record<string, string> {
-  const result: Record<string, string> = {};
+function normalizeKeyedMap<T>(
+  raw: Record<string, T> | undefined,
+  name: string,
+  knownGroups: Set<string>,
+  validateValue: (value: unknown, where: string) => T
+): Record<string, T> {
+  const result: Record<string, T> = {};
   if (raw === undefined) return result;
   if (!isPlainObject(raw)) throw new TypeError(`LocaleThemeConfig.${name} must be an object`);
 
   for (const [key, value] of Object.entries(raw)) {
-    if (typeof value !== "string") throw new TypeError(`${name}.${key} must be a string`);
-    result[lookupKey(key)] = value;
-  }
-  return result;
-}
-
-function normalizeDirectionMap(
-  raw: Record<string, TextDirection> | undefined,
-  name: string
-): Record<string, TextDirection> {
-  const result: Record<string, TextDirection> = {};
-  if (raw === undefined) return result;
-  if (!isPlainObject(raw)) throw new TypeError(`LocaleThemeConfig.${name} must be an object`);
-
-  for (const [key, value] of Object.entries(raw)) {
-    result[lookupKey(key)] = requireDirection(value, `${name}.${key}`);
+    result[lookupKey(key, knownGroups)] = validateValue(value, `${name}.${key}`);
   }
   return result;
 }
@@ -100,14 +102,10 @@ function normalizeDefinitions(
     }
     const definition: LocaleThemeDefinition = {};
     if (value.theme !== undefined) {
-      if (typeof value.theme !== "string") throw new TypeError(`locales.${key}.theme must be a string`);
-      definition.theme = value.theme;
+      definition.theme = requireValueString(value.theme, `locales.${key}.theme`);
     }
     if (value.typography !== undefined) {
-      if (typeof value.typography !== "string") {
-        throw new TypeError(`locales.${key}.typography must be a string`);
-      }
-      definition.typography = value.typography;
+      definition.typography = requireValueString(value.typography, `locales.${key}.typography`);
     }
     if (value.direction !== undefined) {
       definition.direction = requireDirection(value.direction, `locales.${key}.direction`);
@@ -142,6 +140,8 @@ export function validateAndNormalizeConfig(config: LocaleThemeConfig): Normalize
     throw new TypeError("LocaleThemeConfig must be an object");
   }
   const raw = config as unknown as Record<string, unknown>;
+  const groups = normalizeGroups(config.localeGroups);
+  const knownGroups = new Set(Object.keys(groups));
 
   const normalized: NormalizedConfig = {
     defaultLocale: normalizeLocale(requireString(raw, "defaultLocale")),
@@ -149,11 +149,17 @@ export function validateAndNormalizeConfig(config: LocaleThemeConfig): Normalize
     defaultTypography: requireString(raw, "defaultTypography"),
     defaultDirection: requireDirection(raw.defaultDirection, "defaultDirection"),
     locales: normalizeDefinitions(config.locales),
-    localeGroups: normalizeGroups(config.localeGroups),
-    directionOverrides: normalizeDirectionMap(config.directionOverrides, "directionOverrides"),
-    typographyOverrides: normalizeStringMap(config.typographyOverrides, "typographyOverrides"),
-    themeOverrides: normalizeStringMap(config.themeOverrides, "themeOverrides"),
-    aliases: normalizeStringMap(config.aliases, "aliases"),
+    localeGroups: groups,
+    directionOverrides: normalizeKeyedMap(
+      config.directionOverrides, "directionOverrides", knownGroups, requireDirection
+    ),
+    typographyOverrides: normalizeKeyedMap(
+      config.typographyOverrides, "typographyOverrides", knownGroups, requireValueString
+    ),
+    themeOverrides: normalizeKeyedMap(
+      config.themeOverrides, "themeOverrides", knownGroups, requireValueString
+    ),
+    aliases: normalizeKeyedMap(config.aliases, "aliases", knownGroups, requireValueString),
   };
 
   return freeze(normalized);

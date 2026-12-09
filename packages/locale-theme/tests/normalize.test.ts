@@ -9,6 +9,7 @@ test("canonicalizes casing, whitespace and separators", () => {
   assert.equal(normalizeLocale("zh-Hant-TW"), "zh-Hant-TW");
   assert.equal(normalizeLocale("ar-SA"), "ar-SA");
   assert.equal(normalizeLocale("ar"), "ar");
+  assert.equal(normalizeLocale("en-x-twain"), "en-x-twain");
 });
 
 test("preserves script and region instead of truncating", () => {
