@@ -39,8 +39,7 @@
   "locale": "ar",
   "theme": "theme-arabic",
   "typography": "type-arabic",
-  "direction": "rtl",
-  "fallbackUsed": false
+  "direction": "rtl"
 }
 ```
 

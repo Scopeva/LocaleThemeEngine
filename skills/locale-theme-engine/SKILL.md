@@ -1,3 +1,8 @@
+---
+name: locale-theme-engine
+description: "Use when developing, integrating, debugging, or reviewing @scopeva/locale-theme or an Astro project that uses it. Covers Core locale resolution, theme configuration, Astro middleware and layout integration, RTL/LTR mapping, Tailwind v3/v4 and native CSS integration, bug fixing, code review, and version upgrades. Enforces CMS independence, CSS-framework independence, runtime dynamic locales, SSR request isolation, and preservation of existing routing and styling."
+---
+
 # Locale Theme Engine Agent Skill
 
 Agent-portable, vendor-neutral. Link or copy this file into Codex / Pi / OpenCode / any Agent that supports `SKILL.md`.
@@ -413,8 +418,7 @@ Do not modify Core to solve a project-specific CSS problem. When useful, provide
   "locale": "ar",
   "theme": "theme-arabic",
   "typography": "type-arabic",
-  "direction": "rtl",
-  "fallbackUsed": false
+  "direction": "rtl"
 }
 ```
 
@@ -424,7 +428,7 @@ Do not modify Core to solve a project-specific CSS problem. When useful, provide
 
 Every Core change must include appropriate tests.
 
-**Unit tests:** locale normalization, alias matching, theme resolution, typography resolution, direction resolution, default fallback, unknown Locale, invalid configuration, nested configuration merging, concurrent request isolation.
+**Unit tests:** locale normalization, alias matching, theme resolution, typography resolution, direction resolution, default fallback, unknown Locale, invalid configuration, concurrent request isolation.
 
 **Astro integration tests:** existing dynamic Locale integration, HTML `lang` output, HTML `dir` output, theme attribute output, SSR behavior, no routing regression.
 
